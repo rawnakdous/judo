@@ -20,7 +20,7 @@ export default function EventsPage() {
         <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border-[18px] border-redbrand/70" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 h-1.5 bg-redbrand" aria-hidden />
         <p className="relative text-xs font-black uppercase tracking-[0.2em] text-redbrand">Force · Discipline · Respect</p>
-        <h1 className="relative mt-3 max-w-2xl text-3xl font-black leading-tight sm:text-5xl">Les événements du Judo Club Constantine</h1>
+        <h1 className="relative mt-3 max-w-2xl text-3xl font-black leading-tight sm:text-5xl">Les événements de Voix du judo algérien</h1>
         <p className="relative mt-3 max-w-xl text-sm font-semibold text-white/75 sm:text-base">
           Compétitions, stages et championnats : suivez le programme et regardez les combats en direct, tapis par tapis.
         </p>

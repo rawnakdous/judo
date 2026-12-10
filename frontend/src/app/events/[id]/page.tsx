@@ -47,7 +47,7 @@ export default function EventDetailsPage() {
 
   const title = state.status === "loaded" ? state.event.title : null;
   useEffect(() => {
-    if (title) document.title = `${title} · Judo Club Constantine`;
+    if (title) document.title = `${title} · Voix du judo algérien`;
   }, [title]);
 
   if (state.status === "loading") return <PageShell><LoadingState /></PageShell>;

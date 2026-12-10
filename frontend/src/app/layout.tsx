@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Judo Club Constantine",
-  description: "Événements, directs et administration du Judo Club Constantine.",
+  title: "Voix du judo algérien",
+  description: "Événements et directs de Voix du judo algérien.",
   openGraph: {
-    title: "Judo Club Constantine",
-    description: "Suivez les événements et les directs des trois tapis.",
-    siteName: "Judo Club Constantine",
+    title: "Voix du judo algérien",
+    description: "Suivez l’actualité et les directs du judo algérien.",
+    siteName: "Voix du judo algérien",
     type: "website"
   }
 };

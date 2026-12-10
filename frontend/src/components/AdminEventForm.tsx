@@ -32,7 +32,7 @@ export function AdminEventForm({ event, loading, onSubmit }: { event?: Event; lo
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-lg bg-white p-5 shadow-soft lg:grid-cols-2">
       <Field name="title" label="Titre" defaultValue={event?.title} required />
-      <Field name="organizerName" label="Organisateur" defaultValue={event?.organizerName ?? "Judo Club Constantine"} required />
+      <Field name="organizerName" label="Organisateur" defaultValue={event?.organizerName ?? "Voix du judo algérien"} required />
       <Field name="imageUrl" label="Image" defaultValue={event?.imageUrl ?? ""} />
       <Field name="location" label="Lieu" defaultValue={event?.location} required />
       <Field name="startDatetime" label="Date de début (heure d’Algérie)" type="datetime-local" defaultValue={toClubInputValue(event?.startDatetime)} required />
