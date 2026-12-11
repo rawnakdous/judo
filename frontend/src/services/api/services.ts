@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import type { Athlete, Combat, CombatImportResult, Event, EventLive, EventStatus, Tatami, TatamiLive, User } from "@/types/domain";
+import type { Athlete, Combat, CombatImportResult, Event, EventLive, EventStatus, Tatami, TatamiLive, User, VisitorStats } from "@/types/domain";
 
 export type EventListParams = { status?: EventStatus; from?: string; to?: string };
 
@@ -61,4 +61,11 @@ export const combatService = {
 
 export const adminService = {
   users: () => apiFetch<User[]>("/admin/users")
+};
+
+export const visitorService = {
+  /** Anonymous "I have the site open" ping; the ID is a random per-browser UUID. */
+  heartbeat: (visitorId: string) =>
+    apiFetch<void>("/visits/heartbeat", { method: "POST", body: JSON.stringify({ visitorId }), keepalive: true }),
+  stats: () => apiFetch<VisitorStats>("/admin/stats/visitors", { cache: "no-store" })
 };

@@ -43,6 +43,11 @@ app:
       ip-max-attempts: ${LOGIN_RATE_LIMIT_IP_MAX_ATTEMPTS:20}
       email-max-failures: ${LOGIN_RATE_LIMIT_EMAIL_MAX_FAILURES:15}
       window: ${LOGIN_RATE_LIMIT_WINDOW:10m}
+  visitors:
+    # Anonymous visitor counts on the admin dashboard.
+    online-window: ${VISITORS_ONLINE_WINDOW:5m}      # "online now" = heartbeat within this window
+    max-new-per-ip: ${VISITORS_MAX_NEW_PER_IP:300}  # new visitor IDs accepted per IP per new-window
+    new-window: ${VISITORS_NEW_WINDOW:1h}
   registration:
     # Public sign-up (POST /api/auth/register). Off by default: visitors browse without an account.
     enabled: ${REGISTRATION_ENABLED:false}
