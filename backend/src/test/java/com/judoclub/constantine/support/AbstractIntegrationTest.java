@@ -2,6 +2,7 @@ package com.judoclub.constantine.support;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.judoclub.constantine.security.LoginRateLimiter;
+import com.judoclub.constantine.security.NewVisitorLimiter;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,18 +57,22 @@ public abstract class AbstractIntegrationTest {
     @Autowired
     private LoginRateLimiter loginRateLimiter;
 
+    @Autowired
+    private NewVisitorLimiter newVisitorLimiter;
+
     @Value("${app.jwt.cookie-name}")
     private String cookieName;
 
     @BeforeEach
     void resetRateLimits() {
         loginRateLimiter.reset(); // all MockMvc requests come from 127.0.0.1
+        newVisitorLimiter.reset();
     }
 
     @BeforeEach
     void cleanDatabase() {
         jdbcTemplate.execute("""
-                truncate table notifications, user_event_registrations, combats, athletes,
+                truncate table visitor_days, visitors, notifications, user_event_registrations, combats, athletes,
                                tatamis, events, users restart identity cascade
                 """);
     }

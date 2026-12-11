@@ -93,3 +93,14 @@ export type EventLive = {
   /** Server time when this snapshot was built (ISO-8601). */
   generatedAt: string;
 };
+
+export type VisitorStats = {
+  /** Browsers that ever opened the site. */
+  total: number;
+  /** Browsers seen on at least 2 different days. */
+  regular: number;
+  /** Browsers seen during the last `onlineWindowMinutes` minutes. */
+  onlineNow: number;
+  onlineWindowMinutes: number;
+  generatedAt: string;
+};
